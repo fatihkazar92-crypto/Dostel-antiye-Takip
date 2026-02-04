@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Ana Sayfa | Dostel Şantiye Takip{% endblock %}
+
+{% block content %}
+  <div class="d-flex align-items-start justify-content-between gap-3 flex-wrap">
+    <div>
+      <h1 class="h4 mb-1">Şantiyeler</h1>
+      <p class="text-muted small mb-0">Yetkili olduğunuz şantiyeler aşağıda listelenir.</p>
+    </div>
+  </div>
+
+  <div class="mt-4">
+    {% if santiyeler %}
+      <div class="list-group shadow-sm">
+        {% for s in santiyeler %}
+          <div class="list-group-item">
+            <div class="fw-semibold">{{ s.ad }}</div>
+            <div class="small text-muted">{{ s.firma.ad }}</div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="alert alert-warning">
+        Bu kullanıcıya şantiye yetkisi atanmadı. Admin panelinden kullanıcı profiline şantiye ekleyin.
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}
+
